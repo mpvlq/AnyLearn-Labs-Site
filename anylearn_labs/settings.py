@@ -117,6 +117,7 @@ EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@anylearnlabs.com')
+EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=15, cast=int)  # seconds; avoids hanging requests if SMTP is unreachable
 
 # Contact Form
 CONTACT_FORM_RECIPIENT = config('CONTACT_FORM_RECIPIENT', default='maciej.piotr.pulka@gmail.com')

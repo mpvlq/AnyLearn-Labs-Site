@@ -5,7 +5,6 @@ from django.core.paginator import Paginator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.core.mail import send_mail
 from django.conf import settings
-from smtplib import SMTPException
 from .models import Course, Lesson, Enrollment, Newsletter
 from .forms import ContactForm, NewsletterForm, CooperationForm
 from blog.models import BlogPost
@@ -120,8 +119,9 @@ def contact_form(request):
                     fail_silently=False,
                 )
                 messages.success(request, 'Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.')
-            except SMTPException as e:
-                logger.error(f'Contact form email failed: {str(e)}')
+            except OSError:
+                # SMTPException and network errors (refused, timeout, DNS) are all OSError
+                logger.exception('Contact form email failed')
                 messages.error(request, 'Wystąpił błąd podczas wysyłania wiadomości. Proszę spróbować ponownie.')
         else:
             messages.error(request, 'Proszę wypełnić wszystkie pola formularza prawidłowo.')
@@ -155,8 +155,9 @@ def cooperation(request):
                 )
                 messages.success(request, 'Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.')
                 return redirect('courses:cooperation')
-            except SMTPException as e:
-                logger.error(f'Cooperation form email failed: {str(e)}')
+            except OSError:
+                # SMTPException and network errors (refused, timeout, DNS) are all OSError
+                logger.exception('Cooperation form email failed')
                 messages.error(request, 'Wystąpił błąd podczas wysyłania wiadomości. Proszę spróbować ponownie.')
         else:
             messages.error(request, 'Proszę wypełnić wszystkie pola formularza prawidłowo.')
