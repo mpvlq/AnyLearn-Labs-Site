@@ -96,13 +96,24 @@ body::before {
     radial-gradient(circle 900px at 90% 20%, rgba(140, 90, 25, 0.25) 0%, rgba(90, 60, 15, 0.1) 50%, transparent 80%);
   pointer-events: none;
   z-index: 0;
-  animation: breathe 12s ease-in-out infinite;
+  animation: breathe 6s ease-in-out infinite;
   transform-origin: center center;
 }
 
 body > * {
   position: relative;
   z-index: 1;
+}
+
+/* Background sparkles canvas (static/js/sparks.js): above the glow, below the content */
+body > .bg-sparks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 a {
@@ -200,24 +211,6 @@ input::placeholder {
 .gap-md { gap: var(--spacing-md); }
 .gap-lg { gap: var(--spacing-lg); }
 .gap-xl { gap: var(--spacing-xl); }
-
-/* Form utilities */
-.form-field {
-  font-family: 'Lora', Georgia, serif;
-  font-size: var(--font-size-md);
-  color: var(--color-text);
-  background: transparent;
-  border: 1px solid var(--color-form-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  outline: none;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.form-field:focus {
-  border-color: var(--color-accent);
-}
 
 /* Header */
 
@@ -513,48 +506,7 @@ input::placeholder {
   line-height: 1.35;
 }
 
-/* Newsletter Signup */
-.signup-section {
-  background: transparent;
-  padding: clamp(32px, 5vw, 56px);
-  border: 1px solid #5a4a36;
-  border-radius: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 32px;
-}
-
-.signup-content {
-  flex: 1 1 360px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.signup-title {
-  margin: 0;
-  font-family: 'Lora', Georgia, serif;
-  font-weight: 500;
-  font-size: 30px;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-}
-
-.signup-description {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #a49a8d;
-}
-
-.signup-form {
-  flex: 1 1 340px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
+/* Newsletter form field (NewsletterForm widget) */
 .form-input {
   flex: 1 1 200px;
   min-width: 0;
@@ -576,22 +528,6 @@ input::placeholder {
 
 .form-input:focus {
   border-color: var(--color-accent);
-}
-
-.btn-submit {
-  font-family: 'Lora', Georgia, serif;
-  font-size: 16px;
-  color: #14110d;
-  background: var(--color-accent);
-  border: none;
-  border-radius: 4px;
-  padding: 12px 22px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-submit:hover {
-  background: var(--color-accent-hover);
 }
 
 /* Footer */

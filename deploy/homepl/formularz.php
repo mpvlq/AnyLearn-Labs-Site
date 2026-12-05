@@ -2,7 +2,7 @@
 /**
  * AnyLearn Labs - obsługa formularzy na hostingu home.pl (statyczna wersja strony).
  *
- * Obsługuje: formularz kontaktowy (strona główna), Współpraca i zapis do newslettera.
+ * Obsługuje: formularz Współpraca i zapis do newslettera.
  * Wysyła wiadomość e-mailem i wraca na stronę formularza z komunikatem.
  */
 
@@ -20,7 +20,6 @@ $FROM = 'formularz@TWOJA-DOMENA.pl';
 mb_internal_encoding('UTF-8');
 
 $FORMS = [
-    'kontakt'    => ['path' => '/',            'anchor' => 'o-nas'],
     'wspolpraca' => ['path' => '/wspolpraca/', 'anchor' => 'formularz'],
     'newsletter' => ['path' => '/blog/',       'anchor' => 'newsletter'],
 ];
@@ -89,17 +88,12 @@ if ($form === 'newsletter') {
     }
     $name = one_line($name);
 
-    if ($form === 'wspolpraca') {
-        $format = field('format', 100);
-        if (!in_array($format, $FORMATS, true)) {
-            go_back($form, 'niepoprawne');
-        }
-        $subject = "Zapytanie o współpracę ($format) od $name";
-        $body = "Od: $name\nEmail: $email\nForma współpracy: $format\n\nWiadomość:\n$message\n";
-    } else {
-        $subject = "Nowa wiadomość kontaktowa od $name";
-        $body = "Od: $name\nEmail: $email\n\nWiadomość:\n$message\n";
+    $format = field('format', 100);
+    if (!in_array($format, $FORMATS, true)) {
+        go_back($form, 'niepoprawne');
     }
+    $subject = "Zapytanie o współpracę ($format) od $name";
+    $body = "Od: $name\nEmail: $email\nForma współpracy: $format\n\nWiadomość:\n$message\n";
 }
 
 if (strpos($FROM, 'TWOJA-DOMENA') !== false) {

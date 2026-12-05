@@ -6,7 +6,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.core.mail import send_mail
 from django.conf import settings
 from .models import Course, Lesson, Enrollment, Newsletter
-from .forms import ContactForm, NewsletterForm, CooperationForm
+from .forms import NewsletterForm, CooperationForm
 from blog.models import BlogPost
 import logging
 
@@ -99,37 +99,6 @@ def newsletter_subscribe(request):
         next_url = request.POST.get('next')
         if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
             return redirect(next_url)
-    return redirect('courses:home')
-
-
-def contact_form(request):
-    """Handle contact form submission"""
-    if request.method == 'POST':
-        form = ContactForm(request.POST)
-        if form.is_valid():
-            name = form.cleaned_data['name']
-            email = form.cleaned_data['email']
-            message = form.cleaned_data['message']
-
-            try:
-                subject = f'Nowa wiadomość kontaktowa od {name}'
-                email_message = f'Od: {name}\nEmail: {email}\n\nWiadomość:\n{message}'
-
-                send_mail(
-                    subject,
-                    email_message,
-                    settings.EMAIL_HOST_USER,
-                    [settings.CONTACT_FORM_RECIPIENT],
-                    fail_silently=False,
-                )
-                messages.success(request, 'Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.')
-            except OSError:
-                # SMTPException and network errors (refused, timeout, DNS) are all OSError
-                logger.exception('Contact form email failed')
-                messages.error(request, 'Wystąpił błąd podczas wysyłania wiadomości. Proszę spróbować ponownie.')
-        else:
-            messages.error(request, 'Proszę wypełnić wszystkie pola formularza prawidłowo.')
-
     return redirect('courses:home')
 
 
