@@ -25,6 +25,8 @@ $FORMS = [
     'newsletter' => ['path' => '/blog/',       'anchor' => 'newsletter'],
 ];
 $FORMATS = ['Prelekcja', 'Warsztaty', 'Konsultacje 1 na 1', 'Żadna z wymienionych'];
+// Pages with the newsletter box; the sign-up returns to the one it was sent from
+$NEWSLETTER_PAGES = ['/', '/blog/'];
 
 function go_back($form, $status)
 {
@@ -56,6 +58,13 @@ $form = isset($_POST['form_type']) && is_string($_POST['form_type']) ? $_POST['f
 if (!isset($FORMS[$form])) {
     header('Location: /', true, 303);
     exit;
+}
+
+if ($form === 'newsletter') {
+    $back = field('back', 50);
+    if (in_array($back, $NEWSLETTER_PAGES, true)) {
+        $FORMS['newsletter']['path'] = $back;
+    }
 }
 
 // Spam trap: people never see this field, bots fill it in. Pretend it worked.

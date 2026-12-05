@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block messages %}
-{# Hide messages at the top for home page - they'll show above the contact form instead #}
+{# Hide messages at the top for home page - they show inside the newsletter box instead #}
 {% endblock %}
 
 {% block content %}
@@ -68,32 +68,7 @@
 </section>
 
 <!-- Newsletter Signup -->
-<section id="o-nas" style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px) clamp(72px, 10vw, 120px)">
-    <div class="signup-section">
-        <div class="signup-content">
-            <h2 class="signup-title">Potrzebujesz konsultacji?</h2>
-            <p class="signup-description">Z chęcią odpowiemy na jakiekolwiek Twoje pytanie. Skorzystaj z formularza.</p>
-        </div>
-        <div class="flex flex-col gap-sm" style="flex: 1 1 340px;">
-            {% if messages %}
-            <div class="flex flex-col" style="gap: 8px;">
-                {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}" style="margin: 0;">
-                    {{ message }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
-            <form method="post" action="{% if static_export %}/formularz.php{% else %}{% url 'courses:contact_form' %}{% endif %}" data-form="kontakt" class="flex flex-col gap-sm signup-form">
-            {% if static_export %}{% include 'components/static_form_fields.html' with form_type='kontakt' %}{% else %}{% csrf_token %}{% endif %}
-            <input type="text" name="name" placeholder="Twoje imię" aria-label="Imię" class="form-field" required>
-            <input type="email" name="email" placeholder="Twój email" aria-label="Adres email" class="form-field" required>
-            <textarea name="message" placeholder="Wiadomość" aria-label="Wiadomość" class="form-field" rows="4" required style="resize: vertical; height: auto;"></textarea>
-            <button type="submit" class="btn-submit">Wyślij wiadomość</button>
-            </form>
-        </div>
-    </div>
-</section>
+{% include 'components/newsletter_signup.html' with show_messages=True %}
 {% endblock %}
 
 {% block extra_js %}
@@ -271,11 +246,11 @@
     requestAnimationFrame(loop);
 })();
 
-// Scroll to contact form if there are messages
+// Scroll to the newsletter box if there are messages
 document.addEventListener('DOMContentLoaded', function() {
-    const messages = document.querySelector('#o-nas .alert');
+    const messages = document.querySelector('#newsletter .alert');
     if (messages) {
-        const contactSection = document.getElementById('o-nas');
+        const contactSection = document.getElementById('newsletter');
         if (contactSection) {
             setTimeout(function() {
                 contactSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
