@@ -7,7 +7,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from smtplib import SMTPException
 from .models import Course, Lesson, Enrollment, Newsletter
-from .forms import ContactForm, NewsletterForm
+from .forms import ContactForm, NewsletterForm, CooperationForm
 from blog.models import BlogPost
 import logging
 
@@ -127,3 +127,40 @@ def contact_form(request):
             messages.error(request, 'Proszę wypełnić wszystkie pola formularza prawidłowo.')
 
     return redirect('courses:home')
+
+
+def cooperation(request):
+    """Współpraca page with a cooperation inquiry form"""
+    if request.method == 'POST':
+        form = CooperationForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            cooperation_format = form.cleaned_data['format']
+            message = form.cleaned_data['message']
+
+            try:
+                subject = f'Zapytanie o współpracę ({cooperation_format}) od {name}'
+                email_message = (
+                    f'Od: {name}\nEmail: {email}\n'
+                    f'Forma współpracy: {cooperation_format}\n\nWiadomość:\n{message}'
+                )
+
+                send_mail(
+                    subject,
+                    email_message,
+                    settings.EMAIL_HOST_USER,
+                    [settings.CONTACT_FORM_RECIPIENT],
+                    fail_silently=False,
+                )
+                messages.success(request, 'Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.')
+                return redirect('courses:cooperation')
+            except SMTPException as e:
+                logger.error(f'Cooperation form email failed: {str(e)}')
+                messages.error(request, 'Wystąpił błąd podczas wysyłania wiadomości. Proszę spróbować ponownie.')
+        else:
+            messages.error(request, 'Proszę wypełnić wszystkie pola formularza prawidłowo.')
+    else:
+        form = CooperationForm()
+
+    return render(request, 'cooperation.html', {'form': form})

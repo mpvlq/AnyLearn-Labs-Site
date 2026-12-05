@@ -10,4 +10,5 @@ urlpatterns = [
     path('courses/<slug:slug>/enroll/', views.enroll_course, name='enroll_course'),
     path('newsletter/subscribe/', views.newsletter_subscribe, name='newsletter_subscribe'),
     path('contact/', views.contact_form, name='contact_form'),
+    path('wspolpraca/', views.cooperation, name='cooperation'),
 ]

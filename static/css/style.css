@@ -637,6 +637,12 @@ input::placeholder {
   color: #74c0fc;
 }
 
+.alert-error {
+  background: rgba(234, 67, 53, 0.1);
+  border-color: #ea4335;
+  color: #ff8a80;
+}
+
 /* Mobile Side Menu */
 .mobile-menu-btn:hover {
   border-color: #c28d41 !important;
