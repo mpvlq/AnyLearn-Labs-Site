@@ -164,3 +164,9 @@ def cooperation(request):
         form = CooperationForm()
 
     return render(request, 'cooperation.html', {'form': form})
+
+
+def about(request):
+    """O nas page"""
+    course = Course.objects.filter(slug='nauka-z-gemini-notebook', is_published=True).first()
+    return render(request, 'about.html', {'featured_course': course})

@@ -11,4 +11,5 @@ urlpatterns = [
     path('newsletter/subscribe/', views.newsletter_subscribe, name='newsletter_subscribe'),
     path('contact/', views.contact_form, name='contact_form'),
     path('wspolpraca/', views.cooperation, name='cooperation'),
+    path('o-nas/', views.about, name='about'),
 ]
