@@ -12,12 +12,18 @@ class BlogPostAdmin(admin.ModelAdmin):
     date_hierarchy = 'published_at'
     ordering = ['-published_at']
 
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == 'featured_image_source':
+            field.widget.attrs['placeholder'] = '<a href="https://example.com">Odwiedź stronę</a>'
+        return field
+
     fieldsets = (
         ('Podstawowe informacje', {
             'fields': ('title', 'slug', 'author', 'category', 'order')
         }),
         ('Treść', {
-            'fields': ('excerpt', 'content', 'featured_image'),
+            'fields': ('excerpt', 'content', 'featured_image', 'featured_image_source'),
             'description': (
                 'Format treści za pomocą HTML:<br>'
                 '• <strong>&lt;p&gt;Akapit tekstu&lt;/p&gt;</strong> - dla akapitów<br>'
@@ -33,7 +39,8 @@ class BlogPostAdmin(admin.ModelAdmin):
                 '<br><br><strong>Dostępne węzły:</strong><br>'
                 '<strong>Terminy:</strong> sdl, srl, meta, mindset, motiv, test, space, dd, illus, forget, ei, dual, gen, inter, clt, dp, jol, goal, transfer, td<br>'
                 '<strong>Pojęcia:</strong> forethought, performance, selfref, self_control, meta_know, meta_reg, persistence, autonomy, competence, relatedness, overjust, fluency, prior_know, encoding, discrimination, working_mem, schema, intrinsic_load, extraneous_load, germane_load, feedback, mere_rep, dunning, mastery, perfgoal, near, far, hyperbolic, delayed_grat, impl_int, precommit<br>'
-                '<strong>Badacze:</strong> knowles, grow, zimmerman, flavell, dweck, deci_ryan, roediger, ebbinghaus, cepeda, bjork, koriat, metcalfe, pressley, dunlosky, paivio, mayer, slamecka, rohrer, sweller, ericsson, locke, ames, elliot, thorndike, ainslie, mischel, gollwitzer'
+                '<strong>Badacze:</strong> knowles, grow, zimmerman, flavell, dweck, deci_ryan, roediger, ebbinghaus, cepeda, bjork, koriat, metcalfe, pressley, dunlosky, paivio, mayer, slamecka, rohrer, sweller, ericsson, locke, ames, elliot, thorndike, ainslie, mischel, gollwitzer<br>'
+                '<strong>Artykuł „Od wiedzy do mądrości”:</strong> art_dikw, art_dane, art_informacja, art_wiedza, art_madrosc, art_know_nothing, art_know_how, art_know_why, art_pulapka, art_zasady_pod_maska, art_trzy_pytania, art_stosowanie, art_zasada_1_do_1, art_ocena_wyniku, art_ackoff, art_zeleny, art_eliot'
             )
         }),
         ('Metadane', {

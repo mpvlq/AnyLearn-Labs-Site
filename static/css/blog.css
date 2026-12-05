@@ -62,3 +62,6 @@ article.blog-article,
 .blog-article-content p {
   margin: 0;
 }
+
+.blog-article-figure-source a { color: #c28d41; text-decoration: underline; text-underline-offset: 2px; }
+.blog-article-figure-source a:hover { color: #facb8d; }

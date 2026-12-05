@@ -96,7 +96,14 @@
   {# Article content #}
   <div style="max-width: 680px; margin: 0 auto; padding: clamp(48px, 7vw, 72px) clamp(20px, 5vw, 48px) 0">
     {% if post.featured_image %}
-    <img src="{{ post.featured_image.url }}" alt="" style="width: 100%; border-radius: 4px; margin-bottom: 32px">
+    <figure class="blog-article-figure" style="margin: 0 0 32px">
+      <img src="{{ post.featured_image.url }}" alt="" style="display: block; width: 100%; border-radius: 4px">
+      {% if post.featured_image_source %}
+      <figcaption class="blog-article-figure-source" style="margin-top: 10px; font-size: 13px; line-height: 1.5; color: #8f8273">
+        Źródło: {{ post.featured_image_source|safe }}
+      </figcaption>
+      {% endif %}
+    </figure>
     {% endif %}
     <div class="blog-article-content" style="display: flex; flex-direction: column; gap: 24px; font-size: 18px; line-height: 1.75; color: #d9cfc2; text-wrap: pretty">
       {{ post.content|safe }}

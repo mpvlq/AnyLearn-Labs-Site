@@ -18,6 +18,13 @@ class BlogPost(models.Model):
     published_at = models.DateTimeField(null=True, blank=True)
     is_published = models.BooleanField(default=False)
     featured_image = models.FileField(upload_to='blog/', blank=True, null=True)  # Use ImageField when Pillow is installed
+    featured_image_source = models.CharField(
+        max_length=500,
+        blank=True,
+        default='',
+        verbose_name='Źródło obrazka',
+        help_text='Wyświetlane pod obrazkiem. Można użyć HTML, np. Fot. <a href="https://...">Autor</a>, Unsplash'
+    )
     category = models.ForeignKey(
         'BlogCategory', on_delete=models.SET_NULL, null=True, blank=True, related_name='posts'
     )

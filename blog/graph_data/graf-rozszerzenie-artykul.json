@@ -1,0 +1,396 @@
+{
+  "_readme": "Extension for the Learning Science knowledge graph, extracted from the full Polish article about the DIKW pyramid and the collecting trap. Same schema as graph.json / data.py (nodes: id,label,kind,summary,example; edges: source,relation,target,basis). Separate on purpose: no existing graph, vault or artifact was changed. Merge by appending `nodes` and `edges` to the existing arrays. `edges` link new nodes to each other; `bridge_edges` link new nodes to EXISTING node ids.",
+  "source": {
+    "language": "pl",
+    "title": "Piramida DIKW: jak wiedza staje się mądrością (working title, taken from content)",
+    "url": null,
+    "sections": [
+      "Piramida DIKW",
+      "Jak wiedza staje się mądrością?",
+      "Pułapka gromadzenia",
+      "Jak zacząć?"
+    ],
+    "text_available": "Full text provided by the user."
+  },
+  "schema_notes": {
+    "basis_values": {
+      "stated": "asserted directly in the article",
+      "inferred": "my mapping, not asserted in the article; review before keeping"
+    },
+    "kind_values": "concept | person | term (same as data.py: term(), concept(), person())",
+    "week": "null: these nodes belong to no week of the original 24-day PDF. Give them a fifth group/colour 'artykul' when merging, or set week 4.",
+    "id_prefix": "art_ marks new nodes so they can be filtered or removed. Existing ids are referenced without prefix.",
+    "language": "Labels, summaries and relation names are Polish, as in the Polish graph."
+  },
+  "nodes": [
+    {
+      "id": "art_dikw",
+      "label": "Piramida DIKW",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Model pokazujący, jak surowe dane zamieniają się w coraz cenniejsze rzeczy: dane, informację, wiedzę i mądrość. To model, a nie prawo natury.",
+      "example": "Mapa do myślenia o nauce: gdzie jesteś na drodze od zbierania do rozumienia."
+    },
+    {
+      "id": "art_dane",
+      "label": "Dane",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Surowe fakty i obserwacje bez kontekstu i znaczenia. Same w sobie do niczego się nie nadają.",
+      "example": "„kot, Nowy York, ubrał, 435”."
+    },
+    {
+      "id": "art_informacja",
+      "label": "Informacja",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Dane uporządkowane i nadające się do określonego celu. Odpowiada na pytanie „co?”.",
+      "example": "Na wystawie w Nowym Yorku 435 kotów było ubranych w koszulki."
+    },
+    {
+      "id": "art_wiedza",
+      "label": "Wiedza (poziom DIKW)",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Umiejętność wykorzystania informacji w działaniu. Według Ackoffa odpowiada na pytanie „jak?”.",
+      "example": "Koty były ubrane, bo brały udział w konkursie. To materiał na atrakcję turystyczną."
+    },
+    {
+      "id": "art_madrosc",
+      "label": "Mądrość",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Umiejętność oceny, co i po co warto zrobić z wiedzą: czy, kiedy i dlaczego działać.",
+      "example": "Zaprowadzę rodzinę na konkurs kotów, bo to dobra okazja na miłe popołudnie."
+    },
+    {
+      "id": "art_know_nothing",
+      "label": "Niewiedza (know-nothing)",
+      "kind": "term",
+      "week": null,
+      "group": "artykul",
+      "summary": "Określenie Zeleny'ego dla danych: same w sobie do niczego się nie nadają.",
+      "example": ""
+    },
+    {
+      "id": "art_know_how",
+      "label": "Know-how",
+      "kind": "term",
+      "week": null,
+      "group": "artykul",
+      "summary": "Według Zeleny'ego wiedza to umiejętność zrobienia czegoś.",
+      "example": ""
+    },
+    {
+      "id": "art_know_why",
+      "label": "Know-why",
+      "kind": "term",
+      "week": null,
+      "group": "artykul",
+      "summary": "Według Zeleny'ego mądrość to świadomość, dlaczego i w jakim celu działać.",
+      "example": ""
+    },
+    {
+      "id": "art_pulapka",
+      "label": "Pułapka gromadzenia",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Zbieranie kursów, książek i artykułów daje poczucie postępu, ale nieprzetworzona informacja zabiera czas i uwagę, które mogłyby służyć wejściu wyżej w piramidzie.",
+      "example": "Możesz wiedzieć bardzo dużo i wciąż nie wiedzieć, co z tym zrobić."
+    },
+    {
+      "id": "art_zasady_pod_maska",
+      "label": "Zasady „pod maską” wiedzy",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Główne zasady kryjące się za wiedzą. Ich poznanie daje szansę na wykształcenie mądrości.",
+      "example": ""
+    },
+    {
+      "id": "art_trzy_pytania",
+      "label": "Trzy pytania do wiedzy",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Do każdej ważnej rzeczy zadaj: dlaczego to działa, kiedy się sprawdza, a kiedy nie, i co z tym zrobię.",
+      "example": ""
+    },
+    {
+      "id": "art_stosowanie",
+      "label": "Zastosowanie w praktyce",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Wybierz jedną rzecz, zastosuj ją, a potem oceń, co z tego wyszło.",
+      "example": ""
+    },
+    {
+      "id": "art_zasada_1_do_1",
+      "label": "Zasada: jedna porcja, jedno zastosowanie",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Na każdą nową porcję wiedzy przypada jedno jej zastosowanie. Co nie zmienia decyzji ani działań, być może nie jest teraz potrzebne.",
+      "example": ""
+    },
+    {
+      "id": "art_ackoff",
+      "label": "Russell Ackoff",
+      "kind": "person",
+      "week": null,
+      "group": "artykul",
+      "summary": "W 1989 roku przedstawił najczęściej cytowaną wersję piramidy DIKW.",
+      "example": ""
+    },
+    {
+      "id": "art_zeleny",
+      "label": "Milan Zeleny",
+      "kind": "person",
+      "week": null,
+      "group": "artykul",
+      "summary": "Wcześniej opisał podobną hierarchię. Nazwał dane niewiedzą, wiedzę know-how, a mądrość know-why.",
+      "example": ""
+    },
+    {
+      "id": "art_eliot",
+      "label": "T.S. Eliot",
+      "kind": "person",
+      "week": null,
+      "group": "artykul",
+      "summary": "W 1934 roku w jednym z utworów zastanawiał się, gdzie podziała się mądrość zgubiona w wiedzy i wiedza zgubiona w informacji.",
+      "example": ""
+    },
+    {
+      "id": "art_ocena_wyniku",
+      "label": "Ocena wyniku",
+      "kind": "concept",
+      "week": null,
+      "group": "artykul",
+      "summary": "Po zastosowaniu czegoś w praktyce oceń, co z tego wyszło.",
+      "example": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "art_dane",
+      "relation": "jest częścią",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_informacja",
+      "relation": "jest częścią",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_wiedza",
+      "relation": "jest częścią",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_madrosc",
+      "relation": "jest częścią",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_dane",
+      "relation": "porządkowane daje",
+      "target": "art_informacja",
+      "basis": "stated"
+    },
+    {
+      "source": "art_informacja",
+      "relation": "wykorzystana w działaniu daje",
+      "target": "art_wiedza",
+      "basis": "stated"
+    },
+    {
+      "source": "art_wiedza",
+      "relation": "oceniona pod kątem celu daje",
+      "target": "art_madrosc",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zeleny",
+      "relation": "nazwał dane",
+      "target": "art_know_nothing",
+      "basis": "stated"
+    },
+    {
+      "source": "art_know_nothing",
+      "relation": "opisuje",
+      "target": "art_dane",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zeleny",
+      "relation": "ujął wiedzę jako",
+      "target": "art_know_how",
+      "basis": "stated"
+    },
+    {
+      "source": "art_know_how",
+      "relation": "opisuje",
+      "target": "art_wiedza",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zeleny",
+      "relation": "ujął mądrość jako",
+      "target": "art_know_why",
+      "basis": "stated"
+    },
+    {
+      "source": "art_know_why",
+      "relation": "opisuje",
+      "target": "art_madrosc",
+      "basis": "stated"
+    },
+    {
+      "source": "art_ackoff",
+      "relation": "spopularyzował",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zeleny",
+      "relation": "wcześniej opisał podobną",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zasady_pod_maska",
+      "relation": "umożliwiają",
+      "target": "art_madrosc",
+      "basis": "stated"
+    },
+    {
+      "source": "art_pulapka",
+      "relation": "blokuje wejście na wyższy poziom",
+      "target": "art_dikw",
+      "basis": "stated"
+    },
+    {
+      "source": "art_pulapka",
+      "relation": "nadmiar nieprzetworzonej informacji",
+      "target": "art_informacja",
+      "basis": "stated"
+    },
+    {
+      "source": "art_eliot",
+      "relation": "zapytał o zgubioną mądrość w",
+      "target": "art_wiedza",
+      "basis": "stated"
+    },
+    {
+      "source": "art_trzy_pytania",
+      "relation": "przekształca wiedzę w",
+      "target": "art_madrosc",
+      "basis": "stated"
+    },
+    {
+      "source": "art_trzy_pytania",
+      "relation": "prowadzi do",
+      "target": "art_stosowanie",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zasada_1_do_1",
+      "relation": "przeciwdziała",
+      "target": "art_pulapka",
+      "basis": "stated"
+    },
+    {
+      "source": "art_zasada_1_do_1",
+      "relation": "wymusza",
+      "target": "art_stosowanie",
+      "basis": "stated"
+    },
+    {
+      "source": "art_stosowanie",
+      "relation": "kończy się",
+      "target": "art_ocena_wyniku",
+      "basis": "stated"
+    }
+  ],
+  "bridge_edges": [
+    {
+      "source": "art_madrosc",
+      "relation": "bardzo mocno wiąże się z",
+      "target": "far",
+      "basis": "stated",
+      "note": "Article: wisdom is strongly tied to far transfer. Existing node: Far Transfer."
+    },
+    {
+      "source": "art_pulapka",
+      "relation": "jest podobna do",
+      "target": "illus",
+      "basis": "stated",
+      "note": "Article: collecting gives a sense of progress, like the illusion of competence. Existing node: Illusion of Competence."
+    },
+    {
+      "source": "art_zasady_pod_maska",
+      "relation": "sprzyja",
+      "target": "far",
+      "basis": "inferred",
+      "note": "Underlying principles are what transfers far. Article links wisdom to far transfer, not these principles directly."
+    },
+    {
+      "source": "art_trzy_pytania",
+      "relation": "jest formą",
+      "target": "ei",
+      "basis": "inferred",
+      "note": "'Why does it work?' resembles elaborative interrogation. Not named in the article. Existing node: Elaborative Interrogation."
+    },
+    {
+      "source": "art_trzy_pytania",
+      "relation": "ćwiczy",
+      "target": "meta",
+      "basis": "inferred",
+      "note": "Asking when something works and when not is reflection on one's own knowledge. Existing node: Metacognition."
+    },
+    {
+      "source": "art_stosowanie",
+      "relation": "ćwiczy",
+      "target": "transfer",
+      "basis": "inferred",
+      "note": "Applying learning in practice is transfer. Existing node: Transfer of Learning."
+    },
+    {
+      "source": "art_ocena_wyniku",
+      "relation": "odpowiada fazie",
+      "target": "selfref",
+      "basis": "inferred",
+      "note": "'Assess what came of it' matches the self-reflection phase. Existing node: Self-Reflection."
+    },
+    {
+      "source": "art_zasada_1_do_1",
+      "relation": "jest formą",
+      "target": "impl_int",
+      "basis": "inferred",
+      "note": "A fixed if-then rule for new material resembles an implementation intention. Existing node: Implementation Intentions."
+    },
+    {
+      "source": "art_pulapka",
+      "relation": "obciąża",
+      "target": "working_mem",
+      "basis": "inferred",
+      "note": "Article speaks of lost time and attention, not working memory. Weak link; review. Existing node: Working Memory."
+    }
+  ],
+  "merge_hint_for_claude_code": [
+    "graph.json / data.py: append nodes and edges; bridge_edges reference existing ids (far, illus, ei, meta, transfer, selfref, impl_int, working_mem). Keep basis as stated/inferred.",
+    "Obsidian vault: create one note per node with frontmatter type, tags [artykul], and relation lists as in existing notes.",
+    "Interactive page: nodes need a week 1-4 for colour and layout; add a fifth colour for group artykul or set week 4."
+  ]
+}
