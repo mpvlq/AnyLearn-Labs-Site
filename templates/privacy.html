@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Prywatność · AnyLearn Labs{% endblock %}
+
+{% block extra_css %}
+<style>
+    .privacy-h2 { margin: 36px 0 10px; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.3; color: #fff3e4; }
+    .privacy-link { color: #facb8d; overflow-wrap: anywhere; text-decoration: none; transition: color 0.2s; }
+    .privacy-link:hover { color: #ffe3bf; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main style="width: 100%; box-sizing: border-box; max-width: 680px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px) clamp(72px, 10vw, 112px); font-size: 18px; line-height: 1.75; color: #d9cfc2; text-wrap: pretty">
+    <h1 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: clamp(40px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; color: #fff3e4">Prywatność</h1>
+    <p style="margin: 0; font-size: 14px; color: #a49a8d">Ostatnia aktualizacja: 5 grudnia 2026</p>
+
+    <h2 class="privacy-h2">Administrator danych</h2>
+    <p style="margin: 0">Administratorem Twoich danych jest <strong style="font-weight: 600; color: #facb8d">Maciej Pułka</strong>. Kontakt: <a href="mailto:maciej.piotr.pulka@gmail.com" class="privacy-link">maciej.piotr.pulka@gmail.com</a>.</p>
+
+    <h2 class="privacy-h2">Jakie dane i po co</h2>
+    <p style="margin: 0">Formularz kontaktowy: imię i nazwisko, e-mail, forma współpracy i treść wiadomości, aby odpowiedzieć na zapytanie (art. 6 ust. 1 lit. b i f RODO). Newsletter: adres e-mail, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO). Podanie danych jest dobrowolne, ale bez nich nie odpowiemy ani nie wyślemy newslettera.</p>
+
+    <h2 class="privacy-h2">Jak długo</h2>
+    <p style="margin: 0">Korespondencję przechowujemy do 12 miesięcy od jej zakończenia, a adres do newslettera do czasu rezygnacji. Dane mogą być przechowywane dłużej, jeśli wymaga tego prawo lub obrona przed roszczeniami.</p>
+
+    <h2 class="privacy-h2">Komu je przekazujemy</h2>
+    <p style="margin: 0">Dostawcom hostingu i poczty, którzy działają na nasze zlecenie. Strona pobiera czcionki z Google Fonts, przez co Google otrzymuje Twój adres IP, który może trafić poza Europejski Obszar Gospodarczy. Nie sprzedajemy danych i nie stosujemy profilowania.</p>
+
+    <h2 class="privacy-h2">Pliki cookie</h2>
+    <p style="margin: 0">Nie używamy analitycznych ani reklamowych plików cookie.</p>
+
+    <h2 class="privacy-h2">Twoje prawa</h2>
+    <p style="margin: 0">Możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, wnieść sprzeciw oraz w każdej chwili wycofać zgodę (bez wpływu na wcześniejsze przetwarzanie). Napisz na <a href="mailto:maciej.piotr.pulka@gmail.com" class="privacy-link">maciej.piotr.pulka@gmail.com</a>. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+</main>
+{% endblock %}

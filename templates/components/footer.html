@@ -4,7 +4,7 @@
         <a href="{% url 'courses:course_list' %}" style="color: #a49a8d" class="h-foot">Kursy</a>
         <a href="{% url 'blog:blog_list' %}" style="color: #a49a8d" class="h-foot">Blog</a>
         <a href="{% url 'courses:cooperation' %}#formularz" style="color: #a49a8d" class="h-foot">Kontakt</a>
-        <a href="#prywatnosc" style="color: #a49a8d" class="h-foot">Prywatność</a>
+        {% if request.resolver_match.url_name == 'privacy' %}<a href="{% url 'courses:privacy' %}" aria-current="page" style="color: #facb8d" class="h-foot">Prywatność</a>{% else %}<a href="{% url 'courses:privacy' %}" style="color: #a49a8d" class="h-foot">Prywatność</a>{% endif %}
     </nav>
     <span style="margin-left: auto; font-variant-numeric: tabular-nums">© 2026</span>
 </footer>

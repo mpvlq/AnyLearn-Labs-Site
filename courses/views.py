@@ -175,3 +175,8 @@ def about(request):
     """O nas page"""
     course = Course.objects.filter(slug='nauka-z-gemini-notebook', is_published=True).first()
     return render(request, 'about.html', {'featured_course': course})
+
+
+def privacy(request):
+    """Prywatność (privacy policy) page"""
+    return render(request, 'privacy.html')

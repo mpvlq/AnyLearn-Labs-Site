@@ -12,4 +12,5 @@ urlpatterns = [
     path('contact/', views.contact_form, name='contact_form'),
     path('wspolpraca/', views.cooperation, name='cooperation'),
     path('o-nas/', views.about, name='about'),
+    path('prywatnosc/', views.privacy, name='privacy'),
 ]

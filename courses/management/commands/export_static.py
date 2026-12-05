@@ -59,6 +59,7 @@ class Command(BaseCommand):
             reverse('blog:blog_list'),
             reverse('courses:cooperation'),
             reverse('courses:about'),
+            reverse('courses:privacy'),
         ]
         if settings.COURSES_OPEN:
             pages += [reverse('courses:course_detail', args=[c.slug])
