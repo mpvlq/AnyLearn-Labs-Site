@@ -1,0 +1,32 @@
+{# Static (home.pl) build only: formularz.php redirects back with ?form=...&status=...; show the matching message above that form #}
+<script>
+(function () {
+    var params = new URLSearchParams(window.location.search);
+    var formType = params.get('form'), status = params.get('status');
+    if (!formType || !status) return;
+
+    var texts = {
+        ok: formType === 'newsletter' ? 'Dziękujemy za subskrypcję!' : 'Dziękujemy za wiadomość! Odpowiemy najszybciej jak to możliwe.',
+        niepoprawne: formType === 'newsletter' ? 'Proszę podać prawidłowy adres email.' : 'Proszę wypełnić wszystkie pola formularza prawidłowo.',
+        blad: 'Wystąpił błąd podczas wysyłania wiadomości. Proszę spróbować ponownie.'
+    };
+    var colors = {
+        ok: ['rgba(52, 168, 83, 0.1)', '#34a853', '#8ce99a'],
+        niepoprawne: ['rgba(234, 67, 53, 0.1)', '#ea4335', '#ff8a80'],
+        blad: ['rgba(234, 67, 53, 0.1)', '#ea4335', '#ff8a80']
+    };
+    var form = document.querySelector('form[data-form="' + formType + '"]');
+    if (!form || !texts[status]) return;
+
+    var box = document.createElement('div');
+    box.setAttribute('role', status === 'ok' ? 'status' : 'alert');
+    box.textContent = texts[status];
+    box.style.cssText = 'flex-basis: 100%; margin: 0 0 12px; padding: 12px 18px; border-radius: 4px; border: 1px solid ' +
+        colors[status][1] + '; background: ' + colors[status][0] + '; color: ' + colors[status][2] + '; font-size: 15px; line-height: 1.5';
+    form.parentNode.insertBefore(box, form);
+
+    // Drop the query string so a refresh does not show the message again
+    history.replaceState(null, '', window.location.pathname + window.location.hash);
+    setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+})();
+</script>

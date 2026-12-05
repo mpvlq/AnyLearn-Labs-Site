@@ -1,0 +1,5 @@
+{# Static (home.pl) build only: tells formularz.php which form was sent, plus a spam trap bots fill in and people never see #}
+<input type="hidden" name="form_type" value="{{ form_type }}">
+<div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">
+    <label>Nie wypełniaj tego pola <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+</div>

@@ -31,12 +31,16 @@
     </div>
     <div class="course-grid">
         {% for course in courses %}
+        {% if courses_open %}
         <a href="{% url 'courses:course_detail' course.slug %}" class="course-card">
+        {% else %}
+        <div class="course-card course-card--soon">
+        {% endif %}
             <span class="course-meta">{{ course.get_difficulty_display }} · {{ course.lesson_count }} lekcji</span>
             <span class="course-title">{{ course.title }}</span>
             <span class="course-description">{{ course.short_description }}</span>
-            <span class="course-link">Rozpocznij kurs →</span>
-        </a>
+            <span class="course-link">{% if courses_open %}Rozpocznij kurs →{% else %}Dostępny wkrótce{% endif %}</span>
+        {% if courses_open %}</a>{% else %}</div>{% endif %}
         {% empty %}
         <p style="color: #a49a8d;">Wkrótce pojawią się nowe kursy!</p>
         {% endfor %}
@@ -80,8 +84,8 @@
                 {% endfor %}
             </div>
             {% endif %}
-            <form method="post" action="{% url 'courses:contact_form' %}" class="flex flex-col gap-sm signup-form">
-            {% csrf_token %}
+            <form method="post" action="{% if static_export %}/formularz.php{% else %}{% url 'courses:contact_form' %}{% endif %}" data-form="kontakt" class="flex flex-col gap-sm signup-form">
+            {% if static_export %}{% include 'components/static_form_fields.html' with form_type='kontakt' %}{% else %}{% csrf_token %}{% endif %}
             <input type="text" name="name" placeholder="Twoje imię" aria-label="Imię" class="form-field" required>
             <input type="email" name="email" placeholder="Twój email" aria-label="Adres email" class="form-field" required>
             <textarea name="message" placeholder="Wiadomość" aria-label="Wiadomość" class="form-field" rows="4" required style="resize: vertical; height: auto;"></textarea>

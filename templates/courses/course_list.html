@@ -10,18 +10,24 @@
     </div>
     <div class="course-grid">
         {% for course in page_obj %}
+        {% if courses_open %}
         <a href="{% url 'courses:course_detail' course.slug %}" class="course-card">
+        {% else %}
+        <div class="course-card course-card--soon">
+        {% endif %}
             <span class="course-meta">{{ course.get_difficulty_display }} · {{ course.lesson_count }} lekcji</span>
             <span class="course-title">{{ course.title }}</span>
             <span class="course-description">{{ course.short_description }}</span>
             <span class="course-link">
-                {% if course.is_free %}
+                {% if not courses_open %}
+                    Dostępny wkrótce
+                {% elif course.is_free %}
                     Rozpocznij kurs (Darmowy) →
                 {% else %}
                     Rozpocznij kurs ({{ course.price }} zł) →
                 {% endif %}
             </span>
-        </a>
+        {% if courses_open %}</a>{% else %}</div>{% endif %}
         {% empty %}
         <p style="color: #a49a8d;">Wkrótce pojawią się nowe kursy!</p>
         {% endfor %}

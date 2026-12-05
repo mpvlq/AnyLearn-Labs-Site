@@ -135,7 +135,7 @@
     try {
       // First, load the graph data from database API
       console.log('Loading graph data from API...');
-      const dataResponse = await fetch('{% url "blog:graph_data" %}');
+      const dataResponse = await fetch('{% if static_export %}/blog/api/graph-data.json{% else %}{% url "blog:graph_data" %}{% endif %}');
       const DATA = await dataResponse.json();
       console.log('✓ DATA loaded:', DATA.nodes.length, 'nodes,', DATA.edges.length, 'edges');
 

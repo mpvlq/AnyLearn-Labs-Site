@@ -47,6 +47,7 @@ class CooperationForm(forms.Form):
         ('Prelekcja', 'Prelekcja'),
         ('Warsztaty', 'Warsztaty'),
         ('Konsultacje 1 na 1', 'Konsultacje 1 na 1'),
+        ('Żadna z wymienionych', 'Żadna z wymienionych'),
     ]
 
     name = forms.CharField(max_length=100, required=True)

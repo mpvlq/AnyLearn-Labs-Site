@@ -52,6 +52,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'courses.context_processors.site_flags',
             ],
         },
     },
@@ -121,6 +122,12 @@ EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=15, cast=int)  # seconds; avoids
 
 # Contact Form
 CONTACT_FORM_RECIPIENT = config('CONTACT_FORM_RECIPIENT', default='maciej.piotr.pulka@gmail.com')
+
+# Course pages are closed ("Dostępny wkrótce") until this is turned on
+COURSES_OPEN = config('COURSES_OPEN', default=False, cast=bool)
+
+# Set only by the export_static command: renders pages for the static home.pl build
+STATIC_EXPORT = False
 
 # Login/Logout URLs
 LOGIN_URL = 'login'

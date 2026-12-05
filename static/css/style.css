@@ -470,6 +470,16 @@ input::placeholder {
   color: var(--color-accent);
 }
 
+/* Course not open yet: card is not a link and does not react to hover */
+.course-card--soon:hover {
+  border-color: var(--color-border);
+  background: transparent;
+}
+
+.course-card--soon .course-link {
+  color: #8a7f70;
+}
+
 /* Blog List */
 .blog-list {
   display: flex;

@@ -145,5 +145,6 @@
     </script>
 
     {% block extra_js %}{% endblock %}
+{% if static_export %}{% include 'components/static_form_status.html' %}{% endif %}
 </body>
 </html>

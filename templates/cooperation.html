@@ -73,8 +73,8 @@
         </div>
         {% endif %}
 
-        <form method="post" action="{% url 'courses:cooperation' %}" style="display: flex; flex-direction: column; gap: 18px">
-            {% csrf_token %}
+        <form method="post" action="{% if static_export %}/formularz.php{% else %}{% url 'courses:cooperation' %}{% endif %}" data-form="wspolpraca" style="display: flex; flex-direction: column; gap: 18px">
+            {% if static_export %}{% include 'components/static_form_fields.html' with form_type='wspolpraca' %}{% else %}{% csrf_token %}{% endif %}
             <label class="coop-label">Imię i nazwisko
                 <input type="text" name="name" autocomplete="name" maxlength="100" required class="coop-field" value="{{ form.name.value|default_if_none:'' }}">
             </label>

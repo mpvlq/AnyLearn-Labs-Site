@@ -1,0 +1,12 @@
+# AnyLearn Labs - static build for home.pl
+
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType application/json .json
+AddType image/avif .avif
+AddType image/webp .webp
+
+# Uncomment after enabling the SSL certificate in the home.pl panel to force HTTPS:
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

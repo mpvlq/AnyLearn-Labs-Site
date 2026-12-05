@@ -34,15 +34,15 @@
     {% endfor %}
   </main>
 
-  <section style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px) clamp(72px, 10vw, 120px)">
+  <section id="newsletter" style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px) clamp(72px, 10vw, 120px)">
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: clamp(32px, 5vw, 56px); border: 1px solid #5a4a36; border-radius: 4px">
       <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: -0.015em; color: #fff3e4">Nowy artykuł co tydzień.</h2>
         <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #a49a8d">Krótki e-mail z najnowszym tekstem. Możesz zrezygnować w każdej chwili.</p>
       </div>
-      <form method="post" action="{% url 'courses:newsletter_subscribe' %}" style="flex: 1 1 340px; display: flex; gap: 10px; flex-wrap: wrap">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.path }}">
+      <form method="post" action="{% if static_export %}/formularz.php{% else %}{% url 'courses:newsletter_subscribe' %}{% endif %}" data-form="newsletter" style="flex: 1 1 340px; display: flex; gap: 10px; flex-wrap: wrap">
+        {% if static_export %}{% include 'components/static_form_fields.html' with form_type='newsletter' %}{% else %}{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">{% endif %}
         <input type="email" name="email" required placeholder="ty@przyklad.pl" aria-label="Adres e-mail" style="flex: 1 1 200px; min-width: 0; font-family: Lora, Georgia, serif; font-size: 16px; color: #fff3e4; background: transparent; border: 1px solid #5a4a36; border-radius: 4px; padding: 12px 14px; outline: none" class="h-input">
         <button type="submit" style="font-family: Lora, Georgia, serif; font-size: 16px; color: #14110d; background: #facb8d; border: none; border-radius: 4px; padding: 12px 22px; cursor: pointer; white-space: nowrap" class="h-submit">Zapisz się</button>
       </form>

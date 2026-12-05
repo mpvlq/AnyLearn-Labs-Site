@@ -41,7 +41,7 @@
         <ul class="about-list">
             <li><a href="{% url 'blog:blog_list' %}" class="about-link">Blog</a></li>
             {% if featured_course %}
-            <li><a href="{% url 'courses:course_detail' featured_course.slug %}" class="about-link">Kurs: {{ featured_course.title }}</a></li>
+            <li><a href="{% if courses_open %}{% url 'courses:course_detail' featured_course.slug %}{% else %}{% url 'courses:course_list' %}{% endif %}" class="about-link">Kurs: {{ featured_course.title }}</a></li>
             {% endif %}
             <li><a href="{% url 'courses:cooperation' %}" class="about-link">Współpraca</a></li>
         </ul>

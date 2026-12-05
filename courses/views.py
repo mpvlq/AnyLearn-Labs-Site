@@ -40,6 +40,8 @@ def course_list(request):
 
 def course_detail(request, slug):
     """Course detail page with modules and lessons"""
+    if not settings.COURSES_OPEN:
+        return redirect('courses:course_list')
     course = get_object_or_404(Course, slug=slug, is_published=True)
     is_enrolled = False
 
@@ -60,6 +62,8 @@ def course_detail(request, slug):
 @login_required
 def enroll_course(request, slug):
     """Enroll user in a course"""
+    if not settings.COURSES_OPEN:
+        return redirect('courses:course_list')
     course = get_object_or_404(Course, slug=slug, is_published=True)
 
     if course.is_free:
