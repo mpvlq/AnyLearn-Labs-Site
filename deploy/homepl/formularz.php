@@ -13,7 +13,7 @@ $RECIPIENT = 'maciej.piotr.pulka@gmail.com';
 
 // Nadawca: MUSI to być skrzynka założona w panelu home.pl w Twojej domenie,
 // np. formularz@anylearnlabs.pl - inaczej poczta może nie dojść lub trafić do spamu.
-$FROM = 'formularz@TWOJA-DOMENA.pl';
+$FROM = 'hej@anylearnlabs.io';
 
 // ======================================================
 

@@ -1,16 +1,15 @@
 # Putting AnyLearn Labs online at home.pl
 
 home.pl regular hosting cannot run Django, so the site is uploaded as ready-made
-HTML pages. The three forms (contact, Współpraca, newsletter) are handled by
+HTML pages. The two forms (Współpraca, newsletter) are handled by
 `formularz.php`, which home.pl runs and which e-mails each message to you.
 
 ## 1. Before the first upload (once)
 
-1. **Create a mailbox for the forms** in the home.pl panel, in your domain,
-   e.g. `formularz@twojadomena.pl`. It is only the sender address.
-2. **Open `do-wgrania/formularz.php`** in a text editor and set at the top:
-   - `$FROM` = the mailbox from step 1
-   - `$RECIPIENT` = where messages should arrive (already set to your Gmail)
+Already done: `formularz.php` sends from the mailbox `hej@anylearnlabs.io` and
+delivers to your Gmail. To change either, edit `$FROM` / `$RECIPIENT` at the top
+of `deploy/homepl/formularz.php` and export again. `$FROM` must be a mailbox
+that exists in your home.pl panel, in your domain.
 
 ## 2. Upload
 
@@ -43,10 +42,7 @@ The site is no longer edited online. To change content:
    venv\Scripts\python manage.py export_static
    ```
    This writes a fresh copy to `dist/homepl/`.
-3. Upload the contents of `dist/homepl/` again (overwrite). Remember that this
-   copy has the default `$FROM` in `formularz.php` again, so either set it once
-   in `deploy/homepl/formularz.php` (then every export has it) or skip uploading
-   `formularz.php` after the first time.
+3. Upload the contents of `dist/homepl/` again (overwrite).
 
 Newsletter sign-ups arrive as e-mails ("Nowy zapis do newslettera"), since there
 is no database online. Keep them in a list or a mailing tool.

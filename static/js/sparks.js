@@ -54,7 +54,7 @@
     };
 
     const frame = now => {
-        if (now >= next) { fire(now); next = now + rnd(300, 1800); }
+        if (now >= next) { fire(now); next = now + rnd(200, 1000); }
         ctx.clearRect(0, 0, W, H);
         list = list.filter(s => now < s.t + s.life);
         ctx.lineWidth = 0.5;
