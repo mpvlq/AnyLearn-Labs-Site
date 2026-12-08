@@ -152,13 +152,43 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     animateTo({k, x:W/2-(x0+x1)/2*k, y:H/2-(y0+y1)/2*k});
   }
 
-  const sxn = n => n.px*view.k+view.x, syn = n => n.py*view.k+view.y, rr = n => R(n)*Math.max(view.k,.6)*n.ps;
+  let ballScale=1; // eased to .8 in the mobile overview
+  const sxn = n => n.px*view.k+view.x, syn = n => n.py*view.k+view.y, rr = n => R(n)*Math.max(view.k,.6)*n.ps*ballScale;
   function neighbors(n){ const s=new Set([n.id]); adj[n.id].forEach(a=>s.add(a.other.id)); return s; }
+
+  // Mobile overview: one label per section, at the centre of its nodes
+  const WEEK_NAMES=[null,'Fundamenty','Pamięć','Przetwarzanie','Praktyka'];
+  const mobile=window.matchMedia('(max-width: 768px)'); // same breakpoint as knowledge-graph.css
+  const weekShift={};
+  function drawWeekLabels(){
+    ctx.font='600 16px '+css('--body');ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+    const labels=[1,2,3,4].map(w=>{
+      const ns=vis.filter(n=>n.kind!=='person'&&n.week===w); if(!ns.length) return null;
+      const half=ctx.measureText(WEEK_NAMES[w]).width/2+8, avg=f=>ns.reduce((t,n)=>t+f(n),0)/ns.length;
+      return {w,half,x:Math.max(half,Math.min(W-half,avg(sxn))),y:avg(syn)};
+    }).filter(Boolean).sort((a,b)=>a.y-b.y);
+    // Push overlapping labels apart, easing the shift so they do not jump as the graph turns
+    const placed=[];
+    labels.forEach(L=>{
+      let y=L.y;
+      placed.forEach(P=>{ if(Math.abs(P.x-L.x)<P.half+L.half) y=Math.max(y,P.ty+26); });
+      L.ty=y; placed.push(L);
+      const shift=weekShift[L.w]||0;
+      weekShift[L.w]=shift+(y-L.y-shift)*.12;
+      ctx.globalAlpha=1;ctx.lineWidth=5;ctx.strokeStyle=css('--bg');
+      ctx.strokeText(WEEK_NAMES[L.w],L.x,L.y+weekShift[L.w]);
+      ctx.fillStyle=wcol(L.w);ctx.fillText(WEEK_NAMES[L.w],L.x,L.y+weekShift[L.w]);
+    });
+    ctx.lineJoin='miter';
+  }
 
   function draw(){
     project();
+    ballScale+=((!sel&&mobile.matches?.8:1)-ballScale)*.12;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     const focus = sel||hover, near = focus?neighbors(focus):null;
+    const pair = focus && vis.filter(n=>near.has(n.id)).length===2; // exactly two nodes highlighted
+    const weekLabels = !focus && mobile.matches;
     let smin=1e9,smax=-1e9; vis.forEach(n=>{smin=Math.min(smin,n.ps);smax=Math.max(smax,n.ps);});
     const da = n => .42+.58*(n.ps-smin)/((smax-smin)||1);
     ctx.lineWidth=1;
@@ -191,7 +221,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
       const x1=sxn(e.s),y1=syn(e.s),x2=sxn(e.t),y2=syn(e.t);
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
       const d=Math.hypot(x2-x1,y2-y1)||1, r=rr(e.t)+3, ux=(x2-x1)/d, uy=(y2-y1)/d,
-            ah=5.25*e.t.ps*Math.min(2.3,Math.max(1,view.k/fitK))*(on?1.15:1);
+            ah=5.25*e.t.ps*Math.min(2.3,Math.max(1,view.k/fitK))*(on?1.15:1)*(mobile.matches?.8:1);
       if(on){
         ctx.setLineDash([]);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();
         const tx=x2-ux*r,ty=y2-uy*r;
@@ -200,7 +230,8 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
         ctx.lineTo(tx-ux*ah+uy*ah/2,ty-uy*ah-ux*ah/2);
         ctx.fill();
       }
-      if(on&&sel){
+      // Link label: only for a highlighted pair
+      if(on&&pair){
         ctx.setLineDash([]);ctx.globalAlpha=1;ctx.font='11px '+css('--body');
         const mx=(x1+x2)/2,my=(y1+y2)/2,tw=ctx.measureText(e.relation).width;
 
@@ -263,7 +294,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
       const inView = x>-20&&x<W+20&&y>-20&&y<H+20; let forced=false, pr=null;
       if(sel){ if(near.has(n.id)){forced=true;} else if(inView) pr=n.kind==='term'?0:n.kind==='concept'?1:2; }
       else if(hover&&!rot&&!pan){ if(near.has(n.id)) forced=true; }
-      else if(!sel&&!hover){ // Overview mode: show important labels
+      else if(!sel&&!hover&&!weekLabels){ // Overview mode: show important labels
         if(focusIds.has(n.id)||topTerms.has(n.id)){forced=true;}
       }
       if(forced||pr!==null) LAB.push({n,x,y,r,dim,forced,a:da(n),pr:n===sel?-2:forced?-1:pr});
@@ -283,6 +314,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
       ctx.lineWidth=3;ctx.strokeStyle=css('--bg');ctx.strokeText(L.n.label,L.x,ry);
       ctx.fillStyle=css('--ink');ctx.fillText(L.n.label,L.x,ry);
     });
+    if(weekLabels) drawWeekLabels();
     ctx.globalAlpha=1;
   }
 

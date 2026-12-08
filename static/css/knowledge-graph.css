@@ -453,14 +453,39 @@
         gap: 10px 20px;
     }
 
+    /* "Wróć do bieżącego tematu" gets its own line above the other buttons */
+    .knowledge-graph-controls {
+        left: 16px;
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        pointer-events: none; /* the empty part must not block the graph */
+    }
+
+    .knowledge-graph-controls button {
+        pointer-events: auto;
+    }
+
+    #kg-back-to-topic {
+        order: -1;
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+
+    #kg-zoom-in {
+        grid-column: 2;
+    }
+
+    /* Only the section buttons stay on mobile, in two columns */
     .knowledge-graph-filters {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
         width: 100%;
     }
 
+    .knowledge-graph-label,
     .knowledge-graph-legend {
-        font-size: 12px;
+        display: none;
     }
 }
 
