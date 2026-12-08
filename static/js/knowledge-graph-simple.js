@@ -366,7 +366,8 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     n.x=x1*cy-z1*sy3; n.z=x1*sy3+z1*cy; n.y=y;
   }
 
-  // Two fingers: spread to zoom, twist to rotate, move together to slide the view.
+  // Two fingers: spread to zoom, twist to rotate, move together to turn the graph in 3D.
+  // The first few pixels decide between turning in 3D and zoom/twist, until a finger lifts.
   // Rotation starts only after a clear twist, so that zooming does not tilt the graph.
   const TWIST_START=.12; // radians, about 7 degrees
   const fingers=new Map(); let pinch=null;
@@ -374,13 +375,38 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     if(fingers.size<2) return null;
     const [a,b]=[...fingers.values()];
     return {d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,
-      angle:Math.atan2(b[1]-a[1],b[0]-a[0]),twist:0,turning:false};
+      angle:Math.atan2(b[1]-a[1],b[0]-a[0]),twist:0,turning:false,
+      mode:null,start:[a,b]};
   }
+  function pinchMode(start){
+    const [a,b]=[...fingers.values()], v=[a[0]-start[0][0],a[1]-start[0][1]], u=[b[0]-start[1][0],b[1]-start[1][1]],
+          lv=Math.hypot(...v), lu=Math.hypot(...u), lo=Math.min(lv,lu), hi=Math.max(lv,lu);
+    if(lo<8) return hi>24?'zoom':null; // one finger may stay still while the other zooms
+    return Math.hypot(v[0]-u[0],v[1]-u[1])<hi*.6?'tilt':'zoom'; // same direction and speed?
+  }
+  const turnAngle=d=>Math.atan2(Math.sin(d),Math.cos(d)); // shortest way round
   function pinchMove(){
     const p=pinchState();
+    p.start=pinch.start;p.mode=pinch.mode;
+    if(!p.mode){
+      p.mode=pinchMode(p.start);
+      if(!p.mode) return;
+      const [a,b]=p.start;
+      p.twist=turnAngle(p.angle-Math.atan2(b[1]-a[1],b[0]-a[0]));
+      p.turning=Math.abs(p.twist)>TWIST_START;
+      pinch=p; // go on from here, without a jump
+      return;
+    }
+    if(p.mode==='tilt'){
+      const [dx,dy]=unroll(p.x-pinch.x,p.y-pinch.y);
+      yaw+=dx*.008;
+      pitch=Math.max(-1.4,Math.min(1.4,pitch+dy*.008));
+      pinch=p;
+      return;
+    }
     zoomAt(p.d/pinch.d,pinch.x,pinch.y);
     view.x+=p.x-pinch.x;view.y+=p.y-pinch.y;
-    const diff=p.angle-pinch.angle, turn=Math.atan2(Math.sin(diff),Math.cos(diff)); // shortest way round
+    const turn=turnAngle(p.angle-pinch.angle);
     p.twist=pinch.twist+turn;
     p.turning=pinch.turning||Math.abs(p.twist)>TWIST_START;
     if(pinch.turning){
@@ -509,7 +535,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
   function loop(){
     tick();
     stepFx(performance.now());
-    if(autoRot&&!sel&&!drag&&!rot&&!pan)yaw+=.001176;
+    if(autoRot&&!sel&&!drag&&!rot&&!pan&&!pinch)yaw+=.001176;
     draw();
     requestAnimationFrame(loop);
   }
