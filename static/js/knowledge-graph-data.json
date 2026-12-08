@@ -137,7 +137,7 @@
     },
     {
       "id": "dp",
-      "label": "Praktyka celowa",
+      "label": "Praktyka celowana",
       "kind": "term",
       "day": 19,
       "week": 4,
@@ -636,7 +636,7 @@
       "kind": "person",
       "day": null,
       "week": 4,
-      "summary": "Praktyka celowa u ekspertów.",
+      "summary": "Praktyka celowana u ekspertów.",
       "example": ""
     },
     {

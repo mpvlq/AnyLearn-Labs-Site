@@ -1,7 +1,7 @@
 from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
 from django.utils import timezone
-from django.utils.text import slugify
+from anylearn_labs.text import slugify
 
 from blog.models import BlogCategory, BlogPost
 
@@ -30,7 +30,7 @@ ARTICLES = [
         ('Teoria obciążenia poznawczego', 'Pamięć robocza ma granice — jak projektować naukę, by ich nie przekraczać.'),
     ]),
     ('Praktyka', [
-        ('Celowa praktyka', 'Ćwiczenie na granicy możliwości, z jasnym celem i szybką informacją zwrotną.'),
+        ('Praktyka celowana', 'Ćwiczenie na granicy możliwości, z jasnym celem i szybką informacją zwrotną.'),
         ('Sądy o uczeniu się i kalibracja', 'Jak trafnie oceniać, co już umiesz, a czego jeszcze nie.'),
         ('Teoria wyznaczania celów', 'Konkretne i ambitne cele prowadzą do lepszych wyników niż „postaraj się”.'),
         ('Transfer wiedzy', 'Jak sprawić, by to, czego się nauczysz, działało także w nowych sytuacjach.'),

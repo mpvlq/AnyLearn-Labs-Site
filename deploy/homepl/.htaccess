@@ -6,7 +6,13 @@ AddType application/json .json
 AddType image/avif .avif
 AddType image/webp .webp
 
-# Uncomment after enabling the SSL certificate in the home.pl panel to force HTTPS:
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteEngine On
+
+# Old article addresses that were missing the letter "l"
+RewriteRule ^blog/nastawienie-na-rozwoj-i-na-staosc(/.*)?$ https://%{HTTP_HOST}/blog/nastawienie-na-rozwoj-i-na-stalosc/ [L,R=301]
+RewriteRule ^blog/przeplatanie-materiau(/.*)?$ https://%{HTTP_HOST}/blog/przeplatanie-materialu/ [L,R=301]
+RewriteRule ^blog/uczenie-sie-pod-wasna-kontrola(/.*)?$ https://%{HTTP_HOST}/blog/uczenie-sie-pod-wlasna-kontrola/ [L,R=301]
+
+# Always use HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

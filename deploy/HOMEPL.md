@@ -29,8 +29,8 @@ that exists in your home.pl panel, in your domain.
 - Send yourself a test from the Współpraca form. You should see the green
   "Dziękujemy..." message and receive an e-mail. If it says there was an error,
   check `$FROM` in `formularz.php`.
-- After turning on SSL in the home.pl panel, uncomment the HTTPS lines in
-  `.htaccess` to always use `https://`.
+- `.htaccess` always redirects to `https://`, so the SSL certificate in the
+  home.pl panel must stay active.
 
 ## Updating the site later
 
@@ -42,7 +42,12 @@ The site is no longer edited online. To change content:
    venv\Scripts\python manage.py export_static
    ```
    This writes a fresh copy to `dist/homepl/`.
-3. Upload the contents of `dist/homepl/` again (overwrite).
+3. Upload it (overwrites files, never deletes any):
+   ```
+   venv\Scripts\python deploy\upload.py upload .
+   ```
+   The script reads the FTP login from `anylearn-ftp-server.txt` (server address,
+   then username) and `anylearn-ftp-password.txt` in your Windows user folder. You can also upload the contents of `dist/homepl/` by hand.
 
 Newsletter sign-ups arrive as e-mails ("Nowy zapis do newslettera"), since there
 is no database online. Keep them in a list or a mailing tool.
