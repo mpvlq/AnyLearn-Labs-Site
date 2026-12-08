@@ -738,6 +738,12 @@ input::placeholder {
     display: flex !important;
   }
 
+  /* hero articles button: about 5% wider on mobile */
+  .h-cta + .btn-secondary {
+    padding-left: 28.5px !important;
+    padding-right: 28.5px !important;
+  }
+
   #brain-container {
     width: 320px !important;
     height: 320px !important;
@@ -797,6 +803,23 @@ input::placeholder {
   #brain-container {
     width: 240px !important;
     height: 240px !important;
+  }
+}
+
+/* footer: when all three parts do not fit in one line, keep the copyright
+   next to the links (80px = copyright width + gap) */
+@media (max-width: 530px) {
+  .footer-nav {
+    flex-basis: calc(100% - 80px);
+  }
+}
+
+/* footer: below this width the copyright no longer fits next to the links,
+   so it moves up to the logo line */
+@media (max-width: 380px) {
+  .footer-nav {
+    order: 1;
+    flex-basis: 100%;
   }
 }
 
