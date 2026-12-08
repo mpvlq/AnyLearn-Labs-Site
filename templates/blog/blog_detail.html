@@ -179,12 +179,8 @@
         const backBtn = document.getElementById('kg-back-to-topic');
         if (!backBtn || articleNodes.length === 0) return;
 
-        // Show button if in overview mode OR viewing a node that's NOT in article nodes
-        if (!nodeId || (nodeId && !articleNodes.includes(nodeId))) {
-          backBtn.style.display = '';
-        } else {
-          backBtn.style.display = 'none';
-        }
+        // Hidden only while the article's main node is selected
+        backBtn.style.display = nodeId === articleNodes[0] ? 'none' : '';
       }
 
     // Helper to get node by ID
