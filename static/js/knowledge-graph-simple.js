@@ -38,7 +38,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
   const mixHex = (a,b,t) => { const A=hex2rgb(a),B=hex2rgb(b); return 'rgb('+A.map((v,i)=>Math.round(v*t+B[i]*(1-t))).join(',')+')'; };
   const nodeCol = n => n.kind==='person' ? css('--person') : wcol(n.week);
 
-  let yaw=.6,pitch=.3,autoRot=true,rot=null;const CAM=1500;
+  let yaw=.6,pitch=.3,roll=0,autoRot=true,rot=null;const CAM=1500;
   let anim=null,fitK=1,W=0,H=0,dpr=1,view={x:0,y:0,k:1},alpha=1,sel=null,hover=null,drag=null,pan=null;
   const filt = {weeks:new Set([1,2,3,4]), people:true, inferred:true};
   let vis = [], vedges = [];
@@ -104,10 +104,10 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
   }
 
   function project(){
-    const cy=Math.cos(yaw),sy3=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const cy=Math.cos(yaw),sy3=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
     vis.forEach(n=>{
       const x1=n.x*cy+n.z*sy3,z1=-n.x*sy3+n.z*cy,y2=n.y*cp-z1*sp,z2=n.y*sp+z1*cp;
-      n.pz=z2;n.ps=CAM/(CAM+z2);n.px=x1*n.ps;n.py=y2*n.ps;
+      n.pz=z2;n.ps=CAM/(CAM+z2);n.px=(x1*cr-y2*sr)*n.ps;n.py=(x1*sr+y2*cr)*n.ps;
     });
   }
 
@@ -358,24 +358,36 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
   function pos(ev){const r=canvas.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];}
   let moved=false,mouse=null;
 
+  const unroll=(x,y)=>[x*Math.cos(roll)+y*Math.sin(roll),y*Math.cos(roll)-x*Math.sin(roll)];
   function toWorld(n,mx,my){
-    const x1=(mx-view.x)/view.k/n.ps,y2=(my-view.y)/view.k/n.ps,z2=n.pz,
+    const [x1,y2]=unroll((mx-view.x)/view.k/n.ps,(my-view.y)/view.k/n.ps),z2=n.pz,
           cy=Math.cos(yaw),sy3=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
     const y=y2*cp+z2*sp,z1=-y2*sp+z2*cp;
     n.x=x1*cy-z1*sy3; n.z=x1*sy3+z1*cy; n.y=y;
   }
 
-  // Two-finger zoom: follows the distance between the fingers and the point between them
+  // Two fingers: spread to zoom, twist to rotate, move together to slide the view.
+  // Rotation starts only after a clear twist, so that zooming does not tilt the graph.
+  const TWIST_START=.12; // radians, about 7 degrees
   const fingers=new Map(); let pinch=null;
   function pinchState(){
     if(fingers.size<2) return null;
     const [a,b]=[...fingers.values()];
-    return {d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2};
+    return {d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,
+      angle:Math.atan2(b[1]-a[1],b[0]-a[0]),twist:0,turning:false};
   }
   function pinchMove(){
     const p=pinchState();
     zoomAt(p.d/pinch.d,pinch.x,pinch.y);
     view.x+=p.x-pinch.x;view.y+=p.y-pinch.y;
+    const diff=p.angle-pinch.angle, turn=Math.atan2(Math.sin(diff),Math.cos(diff)); // shortest way round
+    p.twist=pinch.twist+turn;
+    p.turning=pinch.turning||Math.abs(p.twist)>TWIST_START;
+    if(pinch.turning){
+      // Turn around the point between the fingers
+      const c=Math.cos(turn),s=Math.sin(turn),vx=view.x-p.x,vy=view.y-p.y;
+      roll+=turn;view.x=p.x+vx*c-vy*s;view.y=p.y+vx*s+vy*c;
+    }
     pinch=p;
   }
   // Keep the browser from scrolling the page with two fingers on the graph
@@ -413,8 +425,9 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     }
     else if(rot){
       if(Math.abs(ev.clientX-rot.x)+Math.abs(ev.clientY-rot.y)>3)moved=true;
-      yaw=rot.yaw+(ev.clientX-rot.x)*.008;
-      pitch=Math.max(-1.4,Math.min(1.4,rot.pitch+(ev.clientY-rot.y)*.008));
+      const [dx,dy]=unroll(ev.clientX-rot.x,ev.clientY-rot.y);
+      yaw=rot.yaw+dx*.008;
+      pitch=Math.max(-1.4,Math.min(1.4,rot.pitch+dy*.008));
     }
     else if(pan){
       if(Math.abs(ev.clientX-pan.x)+Math.abs(ev.clientY-pan.y)>3)moved=true;
