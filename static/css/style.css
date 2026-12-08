@@ -368,6 +368,45 @@ input::placeholder {
   color: var(--color-accent-hover);
 }
 
+/* Changing word in the home page headline (js/hero-word.js) */
+#hero-head {
+  position: relative;
+  font-size: clamp(40px, 6vw, 68px);
+}
+
+/* Always its own line: otherwise the text after it re-wraps as the word's width
+   changes, and the page below jumps */
+.hero-word-line {
+  display: block;
+}
+
+.hero-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-word-cur {
+  display: inline-block;
+}
+
+.hero-word-old,
+.hero-word-measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-word-old {
+  opacity: 0;
+}
+
+.hero-word-measure {
+  visibility: hidden;
+}
+
 .hero-graphic {
   flex: 0 0 auto;
   display: flex;
