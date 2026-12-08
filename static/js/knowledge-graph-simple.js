@@ -134,7 +134,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     const f={...view},t0=performance.now(),D=800; anim=t0;
     (function step(now){
       if(anim!==t0) return;
-      const p=Math.min(1,(now-t0)/D);
+      const p=Math.max(0,Math.min(1,(now-t0)/D));
       // Smooth ease-in-out cubic
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       view.k=f.k+(t.k-f.k)*e; view.x=f.x+(t.x-f.x)*e; view.y=f.y+(t.y-f.y)*e;
@@ -336,14 +336,23 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     return best;
   }
 
-  function nearModel(mx,my,th=18){
-    for(const n of vis){ if(Math.hypot(sxn(n)-mx,syn(n)-my)-rr(n)<=th) return true; }
-    for(const e of vedges){
+  function nearModel(mx,my,th=18,ns=vis,es=vedges){
+    for(const n of ns){ if(Math.hypot(sxn(n)-mx,syn(n)-my)-rr(n)<=th) return true; }
+    for(const e of es){
       const x1=sxn(e.s),y1=syn(e.s),x2=sxn(e.t),y2=syn(e.t),dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1;
       const t=Math.max(0,Math.min(1,((mx-x1)*dx+(my-y1)*dy)/l2));
       if(Math.hypot(mx-(x1+t*dx),my-(y1+t*dy))<=th) return true;
     }
     return false;
+  }
+
+  // Where a drag rotates the graph. With a node selected, only the highlighted nodes
+  // and links do (with some margin for fingers); greyed ones and empty space move the view.
+  function canRotate(mx,my,n,th=18){
+    if(!sel) return !n&&nearModel(mx,my,th);
+    const near=neighbors(sel);
+    if(n) return near.has(n.id);
+    return nearModel(mx,my,th,vis.filter(v=>near.has(v.id)),vedges.filter(e=>e.s===sel||e.t===sel));
   }
 
   function pos(ev){const r=canvas.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];}
@@ -356,12 +365,37 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     n.x=x1*cy-z1*sy3; n.z=x1*sy3+z1*cy; n.y=y;
   }
 
+  // Two-finger zoom: follows the distance between the fingers and the point between them
+  const fingers=new Map(); let pinch=null;
+  function pinchState(){
+    if(fingers.size<2) return null;
+    const [a,b]=[...fingers.values()];
+    return {d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2};
+  }
+  function pinchMove(){
+    const p=pinchState();
+    zoomAt(p.d/pinch.d,pinch.x,pinch.y);
+    view.x+=p.x-pinch.x;view.y+=p.y-pinch.y;
+    pinch=p;
+  }
+  // Keep the browser from scrolling the page with two fingers on the graph
+  ['touchstart','touchmove'].forEach(t=>canvas.addEventListener(t,ev=>{
+    if(ev.touches.length>1&&ev.cancelable) ev.preventDefault();
+  },{passive:false}));
+
   canvas.addEventListener('contextmenu',ev=>ev.preventDefault());
   canvas.addEventListener('pointerdown',ev=>{
     canvas.setPointerCapture(ev.pointerId);
+    if(ev.pointerType==='touch'){
+      if(ev.isPrimary) fingers.clear();
+      fingers.set(ev.pointerId,pos(ev));
+      pinch=pinchState();
+      if(pinch){drag=null;pan=null;rot=null;hover=null;anim=null;moved=true;return;}
+    }
     const [mx,my]=pos(ev);moved=false;anim=null;const n=hit(mx,my);
-    if(n){drag=n;}
-    else if(!ev.shiftKey&&ev.button!==2&&nearModel(mx,my)){
+    drag=null;pan=null;rot=null;
+    if(n&&!sel){drag=n;}
+    else if(!ev.shiftKey&&ev.button!==2&&canRotate(mx,my,n)){
       rot={x:ev.clientX,y:ev.clientY,yaw,pitch};canvas.style.cursor='grabbing';
     }
     else{pan={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y};canvas.style.cursor='move';}
@@ -369,6 +403,11 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
 
   canvas.addEventListener('pointermove',ev=>{
     const [mx,my]=pos(ev);mouse=[mx,my];
+    if(fingers.has(ev.pointerId)){
+      fingers.set(ev.pointerId,[mx,my]);
+      if(pinch){pinchMove();return;}
+      if(!drag&&!rot&&!pan) return; // one finger left after zooming
+    }
     if(drag){
       moved=true;toWorld(drag,mx,my);drag.vx=drag.vy=drag.vz=0;alpha=Math.max(alpha,.3);
     }
@@ -383,16 +422,19 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
     }
     else{
       const h=hit(mx,my);if(h!==hover)hover=h;
-      canvas.style.cursor=h?'pointer':nearModel(mx,my)?'grab':'move';
+      canvas.style.cursor=h?'pointer':canRotate(mx,my,h)?'grab':'move';
     }
   });
 
   canvas.addEventListener('pointerup',ev=>{
+    fingers.delete(ev.pointerId);pinch=pinchState();
     if(!moved){const [mx,my]=pos(ev);const n=hit(mx,my);select(n,false);}
     drag=null;pan=null;rot=null;canvas.style.cursor='';
     if(ev.pointerType==='touch')mouse=null;
   });
 
+  // The browser took the touch over to scroll the page
+  canvas.addEventListener('pointercancel',ev=>{fingers.delete(ev.pointerId);pinch=pinchState();drag=null;pan=null;rot=null;mouse=null;hover=null;canvas.style.cursor='';});
   canvas.addEventListener('pointerleave',()=>{mouse=null;hover=null;});
   canvas.addEventListener('wheel',ev=>{
     // Only zoom when Ctrl key is pressed
@@ -404,7 +446,7 @@ export function createGraph(canvas, options = {}, dataOverride = null) {
 
   function zoomAt(f,mx,my){
     anim=null;
-    const k=Math.min(3,Math.max(.3,view.k*f));
+    const k=Math.min(3,Math.max(Math.min(.3,fitK*.7),view.k*f)); // on phones the whole graph fits below .3
     view.x=mx-(mx-view.x)*k/view.k;
     view.y=my-(my-view.y)*k/view.k;
     view.k=k;
